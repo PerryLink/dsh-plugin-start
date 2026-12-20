@@ -1,5 +1,10 @@
 # Changelog
 
+
+## 0.2.8 - 2026-12-20
+
+- Add v2 modules, tests and main-entry wiring.
+
 ## 0.2.7 — 2026-11-14
 - Generated `scripts.check`, the generated README, the CLI next-step, and all five READMEs pin `dsh-standards@1.6.12` (was 1.6.11); the check arguments are unchanged, so the entry still passes `--host-version 0.2.2-rc.3` and C-2 is judged.
 - Release workflow: now triggered by a `v*` tag push (previously `workflow_dispatch` only), with an idempotent guard that skips `npm publish` when the version already exists on npm, and a `concurrency` group that serializes publishes per ref — consistent with the publish-race fix shipped in `dsh-standards` 1.6.12.
