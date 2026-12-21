@@ -7,7 +7,7 @@
 
 # dsh-plugin-start
 
-> **工具链收敛提示**：本工具能力已并入统一开发 CLI **`dsh-dev`**（`PerryLink/dsh-dev`）。新项目推荐直接使用 `npx dsh-dev init`；本仓库保留为历史兼容入口（不执行 `npm unpublish`）。
+> **工具链收敛提示**：本工具能力正在向统一开发 CLI **`dshdev`**（`PerryLink/dshdev`）迁移；目标命令 `npx dshdev init` 尚在开发中。本仓库保留为历史兼容入口（不执行 `npm unpublish`）。
 
 **一条命令生成符合当前 DSH 插件清单形状的 DeepSeek Harness 插件骨架。**
 
