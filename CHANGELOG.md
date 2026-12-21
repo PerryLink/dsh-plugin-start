@@ -1,6 +1,11 @@
 # Changelog
 
 
+
+## 0.2.9 - 2026-12-21
+
+- Maintenance release: sync the latest repository state, metadata and documentation.
+
 ## 0.2.8 - 2026-12-20
 
 - Add v2 modules, tests and main-entry wiring.
