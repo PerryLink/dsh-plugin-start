@@ -7,6 +7,8 @@
 
 # dsh-plugin-start
 
+> **工具链收敛提示**：本工具能力已并入统一开发 CLI **`dsh-dev`**（`PerryLink/dsh-dev`）。新项目推荐直接使用 `npx dsh-dev init`；本仓库保留为历史兼容入口（不执行 `npm unpublish`）。
+
 **一条命令生成符合当前 DSH 插件清单形状的 DeepSeek Harness 插件骨架。**
 
 不装依赖、不启动宿主、不发布——只把 `package.json`、`cordis.patch.yml`、`index.js` 和可选的 `client.js` 按当前规范写进目标目录。
