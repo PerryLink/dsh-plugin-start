@@ -33,6 +33,10 @@ dsh-start new my-plugin
 
 <sub>Community tool, not affiliated with DeepSeek. Canonical repository: <https://github.com/PerryLink/dsh-plugin-start> (Gitee is a mirror).</sub>
 
+<!-- automd:npm-downloads -->
+> npm total downloads: **3,883** (2026-11-02 to 2026-12-21, [official API](https://api.npmjs.org/downloads/point/2026-11-02:2026-12-21/dsh-plugin-start); raw npm count incl. CI/mirrors/bots)
+<!-- /automd:npm-downloads -->
+
 ## What it is
 
 `dsh-plugin-start` is a zero-dependency Node CLI: give it a package name and it writes a minimal but current DeepSeek Harness plugin skeleton into the target directory — `package.json` (with `dsh.manifestVersion`, `dsh.bundle.patch`, `engines.dsh`, and the host-enforced `peerDependencies["@deepseek-ai/dsh"]`), `cordis.patch.yml`, an `index.js` with a `ctx.effect` dispose shape, plus `README.md`, `LICENSE`, and `.gitignore`; add `--client` for a `client.js` and a `./client` export.

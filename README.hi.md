@@ -33,6 +33,10 @@ dsh-start new my-plugin
 
 <sub>सामुदायिक टूल, DeepSeek से संबद्ध नहीं। मुख्य रेपो: <https://github.com/PerryLink/dsh-plugin-start> (Gitee प्रतिबिंब है)।</sub>
 
+<!-- automd:npm-downloads -->
+> npm कुल डाउनलोड: **3,883** (2026-11-02 से 2026-12-21, [आधिकारिक API](https://api.npmjs.org/downloads/point/2026-11-02:2026-12-21/dsh-plugin-start); npm आधिकारिक गणना, CI/मिरर/बॉट सहित)
+<!-- /automd:npm-downloads -->
+
 ## यह क्या है
 
 `dsh-plugin-start` एक शून्य-निर्भरता वाला Node CLI है: आप पैकेज का नाम देते हैं और यह लक्ष्य निर्देशिका में न्यूनतम लेकिन मौजूदा DeepSeek Harness प्लगइन विनिर्देश के अनुरूप ढांचा लिख देता है — `package.json` (जिसमें `dsh.manifestVersion`, `dsh.bundle.patch`, `engines.dsh` और होस्ट द्वारा अनिवार्य `peerDependencies["@deepseek-ai/dsh"]` है), `cordis.patch.yml`, `ctx.effect` रिलीज़ आकार वाला `index.js`, साथ में `README.md`, `LICENSE` और `.gitignore`; `--client` के साथ `client.js` और `./client` निर्यात भी।
