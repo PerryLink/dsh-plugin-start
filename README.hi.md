@@ -110,7 +110,7 @@ dsh-start new my-plugin
 
 | फ़ाइल | मुख्य सामग्री |
 |---|---|
-| `package.json` | `version: "0.1.0"`, `type: "module"`, `engines.node: ">=24.9.0"`, `engines.dsh: ">=0.2.2-0 <0.3.0"`, `dsh.manifestVersion: 1`, `dsh.bundle.patch: "./cordis.patch.yml"`, `dsh.capabilities` / `dsh.labels` खाली arrays |
+| `package.json` | `version: "0.1.0"`, `type: "module"`, `engines.node: ">=24.9.0"`, `engines.dsh: ">=0.4.0-alpha.1 <0.3.0"`, `dsh.manifestVersion: 1`, `dsh.bundle.patch: "./cordis.patch.yml"`, `dsh.capabilities` / `dsh.labels` खाली arrays |
 | `cordis.patch.yml` | एक `insert` पंक्ति जिसका `name` पैकेज का बेयर नाम `<name>` है (`./index.js` नहीं); यही पंक्ति होस्ट के ब्राउज़र आधे को जोड़ने और bundle-smoke G4 की पूर्व-शर्त भी है |
 | `index.js` | `name`, `inject = []` और `apply(ctx)` निर्यात करता है; संसाधन `ctx.effect` के अंदर रहते हैं |
 | `client.js` | केवल `--client` के साथ: `name` और खाली `apply()` निर्यात करता है |
@@ -160,7 +160,7 @@ dsh-start new my-plugin
 | `dsh.bundle.patch` | `./cordis.patch.yml` |
 | `dsh.capabilities` | `[]` (स्पष्ट रूप से "कोई क्षमता नहीं") |
 | `dsh.labels` | `[]` |
-| `engines.dsh` | `>=0.2.2-0 <0.3.0` |
+| `engines.dsh` | `>=0.4.0-alpha.1 <0.3.0` |
 | `peerDependencies["@deepseek-ai/dsh"]` | `>=0.2.2-0 <0.3.0` |
 | `dsh.client.platform` | `"web"` (केवल `--client` के साथ) |
 
@@ -214,7 +214,7 @@ dsh-start new my-plugin
 
 - **जनरेट करता है, सत्यापित नहीं।** टेम्पलेट के फ़ील्ड और फ़ाइलों की उपस्थिति सुनिश्चित है, पर यह कोई गारंटी नहीं कि बना प्लगइन लोड हो, जाँच पास करे या किसी भी तरह उपयोगी हो; `npx -y dsh-standards@1.6.12 check . --scope entry --entry-claim static --no-exec --host-version 0.2.2-rc.3` पहला असली द्वार है। यह केवल ENTRY के स्थिर हिस्से को कवर करता है और runtime या इंस्टॉल परिणाम नहीं है; C-2 केवल इसलिए जज होता है क्योंकि कमांड `--host-version` पास करती है (इसके बिना NA है, पास नहीं)।
 - **प्रमाणन, ऑडिट या समर्थन नहीं।** सफल जनरेशन का अर्थ आधिकारिक स्वीकृति, मार्केट में सूचीबद्धता या होस्ट इंस्टॉल की सफलता नहीं है — हर चीज़ के लिए अलग प्रमाण और प्रक्रिया चाहिए।
-- **संस्करण सीमा स्थिर है।** बने `engines.dsh` और `peerDependencies` `>=0.2.2-0 <0.3.0` पर तय हैं; होस्ट विनिर्देश बदलने पर बनी `package.json` हाथ से संपादित करें या इस टूल के नए संस्करण की प्रतीक्षा करें।
+- **संस्करण सीमा स्थिर है।** बने `engines.dsh` और `peerDependencies` `>=0.4.0-alpha.1 <0.3.0` पर तय हैं; होस्ट विनिर्देश बदलने पर बनी `package.json` हाथ से संपादित करें या इस टूल के नए संस्करण की प्रतीक्षा करें।
 - **कोई अधिलेखन मोड नहीं।** गैर-रिक्त लक्ष्य अस्वीकार होता है; `--force`, मर्ज या बैकअप नहीं है। फिर से बनाने से पहले पुरानी निर्देशिका संभालें।
 - **संकीर्ण नाम नियम।** scoped नाम, बड़े अक्षर और अंडरस्कोर जानबूझकर असमर्थित हैं ताकि मैनिफ़ेस्ट सीधे प्रकाशन योग्य रहे।
 - **टेस्ट, CI या प्रकाशन कॉन्फ़िग नहीं बनाता।** आउटपुट उतना ही है जितना प्लगइन को चलने के लिए चाहिए; टेस्ट, workflow और npm क्रेडेंशियल आपको जोड़ने हैं।

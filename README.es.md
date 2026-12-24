@@ -110,7 +110,7 @@ Solo genera: no instala dependencias, no ejecuta un host ni publica, y nunca afi
 
 | Archivo | Contenido clave |
 |---|---|
-| `package.json` | `version: "0.1.0"`, `type: "module"`, `engines.node: ">=24.9.0"`, `engines.dsh: ">=0.2.2-0 <0.3.0"`, `dsh.manifestVersion: 1`, `dsh.bundle.patch: "./cordis.patch.yml"`, `dsh.capabilities` / `dsh.labels` como arrays vacíos |
+| `package.json` | `version: "0.1.0"`, `type: "module"`, `engines.node: ">=24.9.0"`, `engines.dsh: ">=0.4.0-alpha.1 <0.3.0"`, `dsh.manifestVersion: 1`, `dsh.bundle.patch: "./cordis.patch.yml"`, `dsh.capabilities` / `dsh.labels` como arrays vacíos |
 | `cordis.patch.yml` | Una fila `insert` cuyo `name` es el nombre desnudo del paquete `<name>` (no `./index.js`); esa fila también permite al host enganchar la mitad de navegador y es una precondición del G4 del bundle smoke |
 | `index.js` | Exporta `name`, `inject = []` y `apply(ctx)`; los recursos viven dentro de `ctx.effect` |
 | `client.js` | Solo con `--client`: exporta `name` y un `apply()` vacío |
@@ -160,7 +160,7 @@ Declaraciones que el generador fija en `package.json` (edita el archivo generado
 | `dsh.bundle.patch` | `./cordis.patch.yml` |
 | `dsh.capabilities` | `[]` (equivale a «no usa ninguna») |
 | `dsh.labels` | `[]` |
-| `engines.dsh` | `>=0.2.2-0 <0.3.0` |
+| `engines.dsh` | `>=0.4.0-alpha.1 <0.3.0` |
 | `peerDependencies["@deepseek-ai/dsh"]` | `>=0.2.2-0 <0.3.0` |
 | `dsh.client.platform` | `"web"` (solo con `--client`) |
 
@@ -214,7 +214,7 @@ Solo se acepta `^[a-z0-9][a-z0-9-]*$`: letras minúsculas, dígitos y guiones, e
 
 - **Genera, no verifica.** Se garantiza que los campos y archivos de la plantilla están presentes, pero nada garantiza que el plugin generado cargue, pase las comprobaciones o sea utilizable; `npx -y dsh-standards@1.6.12 check . --scope entry --entry-claim static --no-exec --host-version 0.2.2-rc.3` es la primera puerta real. Solo cubre la parte estática de ENTRY y no es un resultado de runtime ni de instalación; C-2 solo se juzga porque el comando pasa `--host-version` (sin él es NA, no un aprobado).
 - **No es una certificación, auditoría ni respaldo.** Una generación correcta no significa aprobación oficial, inclusión en un mercado ni instalación correcta en el host: cada cosa exige pruebas y procesos aparte.
-- **El rango de versiones está fijado.** `engines.dsh` y `peerDependencies` generados se fijan en `>=0.2.2-0 <0.3.0`; cuando cambie la especificación del host, edita el `package.json` generado a mano o espera una nueva versión de esta herramienta.
+- **El rango de versiones está fijado.** `engines.dsh` y `peerDependencies` generados se fijan en `>=0.4.0-alpha.1 <0.3.0`; cuando cambie la especificación del host, edita el `package.json` generado a mano o espera una nueva versión de esta herramienta.
 - **Sin modo de sobrescritura.** Un destino no vacío se rechaza; no hay `--force`, fusión ni copia de seguridad. Resuelve el directorio antiguo antes de regenerar.
 - **Regla de nombre estrecha.** Los nombres con scope, mayúsculas y guiones bajos no se admiten por diseño, para que el manifiesto siga siendo publicable directamente.
 - **No genera tests, CI ni configuración de publicación.** La salida es lo mínimo que un plugin necesita para ejecutarse; los tests, los workflows y las credenciales de npm los añades tú.

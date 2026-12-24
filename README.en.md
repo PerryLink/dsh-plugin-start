@@ -110,7 +110,7 @@ It only generates: it does not install dependencies, run a host, or publish, and
 
 | File | Key content |
 |---|---|
-| `package.json` | `version: "0.1.0"`, `type: "module"`, `engines.node: ">=24.9.0"`, `engines.dsh: ">=0.2.2-0 <0.3.0"`, `dsh.manifestVersion: 1`, `dsh.bundle.patch: "./cordis.patch.yml"`, `dsh.capabilities` / `dsh.labels` as empty arrays |
+| `package.json` | `version: "0.1.0"`, `type: "module"`, `engines.node: ">=24.9.0"`, `engines.dsh: ">=0.4.0-alpha.1 <0.3.0"`, `dsh.manifestVersion: 1`, `dsh.bundle.patch: "./cordis.patch.yml"`, `dsh.capabilities` / `dsh.labels` as empty arrays |
 | `cordis.patch.yml` | One `insert` row whose `name` is the bare package name `<name>` (not `./index.js`); that row is also what lets the host attach the browser half, and a bundle-smoke G4 precondition |
 | `index.js` | Exports `name`, `inject = []`, and `apply(ctx)`; resources live inside `ctx.effect` |
 | `client.js` | Only with `--client`: exports `name` and an empty `apply()` |
@@ -160,7 +160,7 @@ Declarations the generator hard-codes into `package.json` (edit the generated fi
 | `dsh.bundle.patch` | `./cordis.patch.yml` |
 | `dsh.capabilities` | `[]` (explicitly "uses none") |
 | `dsh.labels` | `[]` |
-| `engines.dsh` | `>=0.2.2-0 <0.3.0` |
+| `engines.dsh` | `>=0.4.0-alpha.1 <0.3.0` |
 | `peerDependencies["@deepseek-ai/dsh"]` | `>=0.2.2-0 <0.3.0` |
 | `dsh.client.platform` | `"web"` (only with `--client`) |
 
@@ -214,7 +214,7 @@ Only `^[a-z0-9][a-z0-9-]*$` is accepted: lowercase letters, digits, and hyphens,
 
 - **It generates, it does not verify.** Template fields and files are guaranteed present, but nothing guarantees the generated plugin loads, passes checks, or is usable in any way; `npx -y dsh-standards@1.6.12 check . --scope entry --entry-claim static --no-exec --host-version 0.2.2-rc.3` is the first real gate. It covers the static part of ENTRY only and is not a runtime or install result; C-2 is judged only because the command passes `--host-version` (without one it is NA, not a pass).
 - **Not a certification, audit, or endorsement.** A successful generation does not mean official approval, market listing, or a successful host install — each of those needs separate evidence and process.
-- **The version range is hard-coded.** Generated `engines.dsh` and `peerDependencies` are fixed at `>=0.2.2-0 <0.3.0`; when the host spec moves, edit the generated `package.json` by hand or wait for a new release of this tool.
+- **The version range is hard-coded.** Generated `engines.dsh` and `peerDependencies` are fixed at `>=0.4.0-alpha.1 <0.3.0`; when the host spec moves, edit the generated `package.json` by hand or wait for a new release of this tool.
 - **No overwrite mode.** A non-empty target is rejected; there is no `--force`, merge, or backup. Deal with the old directory before regenerating.
 - **Narrow name rule.** Scoped names, uppercase, and underscores are unsupported by design, so the manifest stays directly publishable.
 - **No tests, CI, or publish config generated.** The output is the minimum a plugin needs to run; tests, workflows, and npm credentials are yours to add.

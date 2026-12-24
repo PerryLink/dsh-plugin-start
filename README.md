@@ -114,7 +114,7 @@ dsh-start new my-plugin
 
 | 文件 | 关键内容 |
 |---|---|
-| `package.json` | `version: "0.1.0"`、`type: "module"`、`engines.node: ">=24.9.0"`、`engines.dsh: ">=0.2.2-0 <0.3.0"`、`dsh.manifestVersion: 1`、`dsh.bundle.patch: "./cordis.patch.yml"`、`dsh.capabilities` / `dsh.labels` 为空数组 |
+| `package.json` | `version: "0.1.0"`、`type: "module"`、`engines.node: ">=24.9.0"`、`engines.dsh: ">=0.4.0-alpha.1 <0.3.0"`、`dsh.manifestVersion: 1`、`dsh.bundle.patch: "./cordis.patch.yml"`、`dsh.capabilities` / `dsh.labels` 为空数组 |
 | `cordis.patch.yml` | 一行 `insert`，行 `name` 是裸包名 `<name>`（不是 `./index.js`）；该行也是宿主挂载浏览器半与 bundle smoke G4 的前置条件 |
 | `index.js` | 导出 `name`、`inject = []` 与 `apply(ctx)`；资源放在 `ctx.effect` 内 |
 | `client.js` | 仅 `--client`：导出 `name` 与空 `apply()` |
@@ -164,7 +164,7 @@ dsh-start new my-plugin
 | `dsh.bundle.patch` | `./cordis.patch.yml` |
 | `dsh.capabilities` | `[]`（显式表示“不使用任何能力”） |
 | `dsh.labels` | `[]` |
-| `engines.dsh` | `>=0.2.2-0 <0.3.0` |
+| `engines.dsh` | `>=0.4.0-alpha.1 <0.3.0` |
 | `peerDependencies["@deepseek-ai/dsh"]` | `>=0.2.2-0 <0.3.0` |
 | `dsh.client.platform` | `"web"`（仅 `--client`） |
 
@@ -218,7 +218,7 @@ dsh-start new my-plugin
 
 - **只生成，不校验。** 它保证模板字段与文件齐全，不保证生成的插件能加载、能通过检查或以任何方式可用；`npx -y dsh-standards@1.6.12 check . --scope entry --entry-claim static --no-exec --host-version 0.2.2-rc.3` 才是第一道真实门禁。它只覆盖 ENTRY 的静态部分，不等于 runtime 或安装结果；带 `--host-version` 时 C-2 才真正判定，不带时 C-2 是 NA，不是通过。
 - **不是认证、审计或背书。** 生成成功不代表官方认可、市场收录或宿主安装成功；这些都需要另外的证据与流程。
-- **版本区间是写死的。** 生成物固定 `engines.dsh` 与 `peerDependencies` 为 `>=0.2.2-0 <0.3.0`；宿主规范变化后需要手动改生成后的 `package.json`，或等本工具发新版本。
+- **版本区间是写死的。** 生成物固定 `engines.dsh` 与 `peerDependencies` 为 `>=0.4.0-alpha.1 <0.3.0`；宿主规范变化后需要手动改生成后的 `package.json`，或等本工具发新版本。
 - **没有覆盖模式。** 目标目录非空即拒绝，不提供 `--force`、合并或备份；重复生成前请自行处理旧目录。
 - **包名规则偏窄。** 不支持 scoped 包名、大写与下划线；这是有意的，避免生成无法直接发布的清单。
 - **不生成测试、CI、发布配置。** 生成物只有插件运行所需的最小文件；测试、workflow、npm 发布凭据都要你自己补。
