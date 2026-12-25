@@ -13,6 +13,7 @@ export const START_TEMPLATE_V2 = {
 export function validateGeneratedStarterManifest(pkg) {
   const errors = [];
   if (pkg?.type !== 'module') errors.push('must_be_esm_module');
-  if (!String(pkg?.engines?.dsh || '').includes('0.3.0')) errors.push('missing_dsh_0_3_0_range');
+  const dshRange = String(pkg?.engines?.dsh || '');
+  if (!dshRange.includes('0.3.0') && !dshRange.includes('0.4.0')) errors.push('missing_dsh_0_3_0_or_0_4_0_range');
   return { valid: errors.length === 0, errors };
 }

@@ -27,12 +27,15 @@ test('creates a host plugin skeleton', () => {
   assert.ok(fs.existsSync(path.join(dir, 'cordis.patch.yml')))
   assert.ok(fs.existsSync(path.join(dir, 'LICENSE')))
 
-  // Generated baseline: the 0.2.2 line is Node >=24.9 and rc3 is a prerelease,
-  // so the range needs the `-0` lower bound.
-  assert.deepEqual(pkg.engines, { node: '>=24.9.0', dsh: '>=0.2.2-0 <0.3.0' })
-  assert.equal(pkg.peerDependencies['@deepseek-ai/dsh'], '>=0.2.2-0 <0.3.0')
-  assert.match(pkg.scripts.check, /dsh-standards@1\.6\.12/)
-  assert.match(pkg.scripts.check, /--host-version 0\.2\.2-rc\.3/)
+  // Generated baseline: DSH 0.3.x / 0.4.0-alpha.1 on Node 24.9+.
+  assert.deepEqual(pkg.engines, {
+    node: '>=24.9.0 <25',
+    dsh: '>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0',
+  })
+  assert.equal(pkg.peerDependencies['@deepseek-ai/dsh'], '>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0')
+  assert.match(pkg.scripts.check, /dsh-standards@1\.9\.1/)
+  assert.match(pkg.scripts.check, /--host-version 0\.4\.0-alpha\.1/)
+  assert.ok(fs.existsSync(path.join(dir, '.gitattributes')))
 
   // The patch row is the bare package name, not ./index.js.
   const patch = fs.readFileSync(path.join(dir, 'cordis.patch.yml'), 'utf8')
@@ -42,9 +45,9 @@ test('creates a host plugin skeleton', () => {
   // The generated README must install the checkout (add .) and judge C-2.
   const readme = fs.readFileSync(path.join(dir, 'README.md'), 'utf8')
   assert.match(readme, /dsh plugin --profile web add \./)
-  assert.match(readme, /--host-version 0\.2\.2-rc\.3/)
+  assert.match(readme, /--host-version 0\.4\.0-alpha\.1/)
   assert.match(readme, /C-2 is NA \(compatibility not judged\), not a pass/)
-  assert.match(out.stdout, /dsh-standards@1\.6\.12/)
+  assert.match(out.stdout, /dsh-standards@1\.9\.1/)
 })
 
 test('creates a client plugin with --client', () => {
